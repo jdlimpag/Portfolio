@@ -102,6 +102,24 @@
   .duties { list-style: none; margin-top: 12px; display: grid; gap: 8px; color: var(--text-2); font-size: 15px; max-width: 66ch; }
   .duties li { position: relative; padding-left: 18px; }
   .duties li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .term { margin-top: 40px; max-width: 520px; border: 1px solid #1f2a3b; border-radius: 10px; background: #0b0e16; overflow: hidden; }
+  .term-bar { display: flex; gap: 7px; padding: 12px 14px; background: #111722; border-bottom: 1px solid #1f2a3b; }
+  .term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #2a3445; display: block; }
+  .term-body { padding: 18px 20px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13.5px; line-height: 1.85; color: #c4cdda; white-space: pre-wrap; }
+  .term-body .pr { color: #9aa4b5; }
+  .term-body .ok { color: #3ddc97; }
+  .hero-row { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+  .hero-row .term { margin-top: 0; max-width: none; }
+  .hero-side { display: flex; flex-direction: column; justify-content: flex-start; gap: 18px; padding-top: 6px; }
+  .side-links { margin-top: 0; flex-direction: column; gap: 12px; }
+  .btn-resume { display: inline-block; align-self: flex-start; padding: 12px 20px; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 15px; transition: background-color .2s ease, color .2s ease; }
+  .btn-resume:hover { background: var(--accent); color: #0a0e14; }
+  @media (max-width: 720px) { .hero-row { grid-template-columns: 1fr; } }
+  .roles { grid-template-columns: 1fr !important; gap: 22px !important; max-width: 520px; }
+  .hero-row { margin-top: 28px !important; }
+  .side-roles { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; display: grid; grid-template-columns: 1fr; gap: 22px; max-width: none; }
+  .side-roles .role p { font-size: 17px; }
+  .hero-row { align-items: stretch !important; }
   /* Latest work: the list pattern from the reference */
   .work-item { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; padding: 28px 0; border-top: 1px solid var(--line); text-decoration: none; transition: background .2s; }
   .work-item:last-child { border-bottom: 1px solid var(--line); }
@@ -267,7 +285,24 @@
         </div>
       </div>
 
-      <div class="roles">
+      <div class="hero-row">
+      <div class="term" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i></div>
+        <pre class="term-body"><span class="pr">$</span> whoami
+senior-soc-analyst · dfir · threat-hunter · soc-engineer
+<span class="pr">$</span> cat focus.txt
+incident response, SIEM/SOAR, EDR/XDR, VAPT,
+threat intel, MITRE ATT&amp;CK mapping, cloud identity
+<span class="pr">$</span> cat location.txt
+Ipil, Zamboanga Sibugay, Philippines
+<span class="pr">$</span> ./status.sh
+<span class="ok">[ OK ]</span> BTL1 GOLD badge holder
+<span class="ok">[ OK ]</span> CompTIA Security+ · Microsoft SC-200 track
+<span class="ok">[ OK ]</span> Top 40 · Google CTF 2022 · Top 10 · NahamCon CTF 2023
+<span class="ok">[ OK ]</span> open to new opportunities_</pre>
+      </div>
+        <aside class="hero-side">
+          <div class="roles side-roles">
         <div class="role">
           <h2>Operations</h2>
           <p>SOC Engineer <span>who keeps triage on SLA and playbooks that people follow.</span></p>
@@ -277,10 +312,12 @@
           <p>DFIR Analyst and Threat Hunter <span>who finds the intrusion and explains it clearly.</span></p>
         </div>
       </div>
-      <div class="links">
+          <div class="links side-links">
         <a href="mailto:johndominicklimpag@gmail.com">johndominicklimpag@gmail.com</a>
         <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="mailto:johndominicklimpag@gmail.com?subject=Resume%20request">Request resume</a>
+        <a class="btn-resume" href="mailto:johndominicklimpag@gmail.com?subject=Resume%20request">Request resume</a>
+      </div>
+        </aside>
       </div>
     </div>
   </div>
